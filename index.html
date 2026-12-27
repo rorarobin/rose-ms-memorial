@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>In Loving Memory of Linda (Rose Ms)</title>
+  <meta name="description" content="A memorial archive celebrating the life, teaching, and memories of Linda (Rose Ms)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
   <header class="site-header">
     <div class="container nav-wrap">
-      <a href="#home" class="brand">Rose Ms</a>
-     <nav>
+      <a href="#" class="brand">Rose Ms</a>
+      <nav aria-label="Primary Navigation">
         <a href="#preface">Preface</a>
         <a href="#tributes">Tributes</a>
         <a href="#gallery">Gallery</a>
@@ -22,92 +22,36 @@
     </div>
   </header>
 
-  <section id="home" class="hero">
-    <div class="container hero-grid">
-      <div class="hero-image">
-        <img src="assets/images/rose-ms.webp" alt="Linda (Rose Ms)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="img-placeholder"><span>Add Portrait<br>assets/images/rose-ms.webp</span></div>
-      </div>
-      <div class="hero-text">
-        <p class="eyebrow">In Loving Memory • First Anniversary Tribute</p>
-        <h1>Linda <span class="nickname">(Rose Ms)</span></h1>
-        <p class="subtitle">Former Principal &amp; English Department<br>Devamatha School</p>
-        <p class="quote">“She didn’t just teach English; she taught us how to live with grace, discipline, and kindness.”</p>
-        <div class="hero-actions">
-          <a href="#tributes" class="btn-primary">Read Tributes</a>
-          <a href="#gallery" class="btn-secondary">View Gallery</a>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-image">
+          <img
+            src="assets/images/rose-ms.webp"
+            alt="Portrait of Linda (Rose Ms)"
+            onerror="this.style.display='none'; document.getElementById('heroPlaceholder').style.display='flex';"
+          />
+          <div id="heroPlaceholder" class="img-placeholder">
+            Add portrait at<br />assets/images/rose-ms.webp
+          </div>
+        </div>
+
+        <div class="hero-text">
+          <p class="eyebrow">Memorial Archive</p>
+          <h1>Linda <span class="nickname">(Rose Ms)</span></h1>
+          <p class="subtitle">Educator &bull; Mentor &bull; Beloved Presence</p>
+          <blockquote class="quote">
+            “A gentle teacher whose words stayed long after the bell rang.”
+          </blockquote>
+          <div class="hero-actions">
+            <a href="#tributes" class="btn-primary">Read Tributes</a>
+            <a href="#gallery" class="btn-secondary">View Gallery</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="preface" class="section preface-section">
-    <div class="container narrow">
-      <h2>The Eternal Bloom</h2>
-      <p>
-        They say a teacher affects eternity; they can never tell where their influence stops.
-        For those of us who walked the corridors of <strong>Devamatha School</strong>, that influence
-        wore a smile, possessed a brilliant command over the English language, and answered to the
-        name <strong>Linda</strong>—though to all of us, she was, and always will be, our beloved <strong>Rose Ms</strong>.
-      </p>
-      <p>
-        As a teacher, she didn’t just deliver lessons; she ignited minds. As a Principal, she didn’t
-        just lead an institution; she nurtured a community with grace, discipline, and an unwavering
-        dedication that is rare to find.
-      </p>
-      <p class="preface-closing">
-        To Rose Ms—with love, gratitude, and an ache in our hearts that only your memory can heal.
-      </p>
-    </div>
-  </section>
-
-  <section id="tributes" class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>Tributes &amp; Memories</h2>
-        <p>Words from family, colleagues, and students who were blessed to know her.</p>
-      </div>
-
-      <div class="filter-bar">
-        <div class="filter-buttons" id="filterButtons">
-          <button class="filter-btn active" data-category="All">All</button>
-          <button class="filter-btn" data-category="Family">Family</button>
-          <button class="filter-btn" data-category="Colleagues">Colleagues</button>
-          <button class="filter-btn" data-category="Students">Students</button>
-          <button class="filter-btn" data-category="Friends">Friends</button>
-        </div>
-        <input type="search" id="searchInput" placeholder="Search tributes by name or word..." />
-      </div>
-
-      <div class="tributes-grid" id="tributesGrid"></div>
-    </div>
-  </section>
-
-  <section id="gallery" class="section gallery-section">
-    <div class="container">
-      <div class="section-head">
-        <h2>Photo Gallery</h2>
-        <p>Moments from Devamatha School and cherished gatherings.</p>
-      </div>
-      <div class="gallery-grid" id="galleryGrid"></div>
-    </div>
-  </section>
-
-
-
-  <footer class="site-footer">
-    <div class="container center">
-      <p>In Loving Memory of Linda (Rose Ms) • Devamatha School</p>
-      <p class="footer-note">Created with love by her students, colleagues, friends, and family.</p>
-    </div>
-  </footer>
-
-  <div id="lightbox" class="lightbox" aria-hidden="true">
-    <button id="lightboxClose" class="lightbox-close" aria-label="Close">&times;</button>
-    <img id="lightboxImg" src="" alt="" />
-    <p id="lightboxCaption"></p>
-  </div>
-
-  <script src="script.js"></script>
-</body>
-</html>
+    <section id="preface" class="section preface-section">
+      <div class="container narrow">
+        <h2>Preface</h2>
+        <p>
