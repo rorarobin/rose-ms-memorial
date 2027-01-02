@@ -114,16 +114,27 @@ async function initMemorialData() {
     if (res.ok && galleryGrid) {
       const data = await res.json();
       const items = Array.isArray(data) ? data : data.gallery || [];
-      galleryGrid.innerHTML = items
-        .map(
-          (photo) => `
-            <figure class="gallery-item" data-src="${escapeAttr(photo.src || "")}" data-caption="${escapeAttr(photo.caption || "")}">
-              <img src="${escapeAttr(photo.src || "")}" alt="${escapeAttr(photo.caption || "Memorial photo")}" loading="lazy" />
-              ${photo.caption ? `<figcaption class="gallery-caption">${escapeHtml(photo.caption)}</figcaption>` : ""}
-            </figure>
-          `
-        )
-        .join("");
+
+      if (items.length) {
+        const cardsHtml = items
+          .map(
+            (photo) => `
+              <figure class="gallery-item" data-src="${escapeAttr(photo.src || "")}" data-caption="${escapeAttr(photo.caption || "")}">
+                <img src="${escapeAttr(photo.src || "")}" alt="${escapeAttr(photo.caption || "Memorial photo")}" loading="eager" />
+                ${photo.caption ? `<figcaption class="gallery-caption">${escapeHtml(photo.caption)}</figcaption>` : ""}
+              </figure>
+            `
+          )
+          .join("");
+
+        galleryGrid.innerHTML = `<div class="gallery-track">${cardsHtml}${cardsHtml}</div>`;
+
+        const track = galleryGrid.querySelector(".gallery-track");
+        if (track) {
+          const duration = Math.max(24, items.length * 4.5);
+          track.style.setProperty("--gallery-duration", `${duration}s`);
+        }
+      }
     }
   } catch (_) {
     // Keep gallery clean if JSON is empty
