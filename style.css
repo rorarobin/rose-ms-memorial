@@ -66,13 +66,13 @@ a {
   text-align: center;
 }
 
-/* Header - full width */
+/* Header */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 30;
   width: 100%;
-  background: rgba(251, 246, 244, 0.96);
+  background: rgba(251, 246, 244, 0.94);
   backdrop-filter: blur(10px);
   box-shadow: 0 4px 18px rgba(74, 42, 49, 0.06);
 }
@@ -150,7 +150,7 @@ nav a:hover {
   box-shadow: var(--shadow-hover);
 }
 
-/* Sections - full width */
+/* Sections */
 .section {
   width: 100%;
   padding: 72px 0;
@@ -171,28 +171,32 @@ nav a:hover {
   margin: 0;
 }
 
-/* Hero - full bleed */
+/* Hero - seamless blend + rose petals */
 .hero {
+  position: relative;
   width: 100%;
-  padding: 0;
-  background: var(--surface);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(245, 230, 232, 0.72), transparent 55%),
+    var(--bg);
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 1;
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(320px, 46%) minmax(0, 1fr);
+  grid-template-columns: minmax(340px, 48%) minmax(0, 1fr);
   align-items: stretch;
-  min-height: min(76vh, 680px);
+  min-height: min(78vh, 700px);
 }
 
 .hero-image {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 420px;
+  min-height: 440px;
   overflow: hidden;
-  background: var(--rose-soft);
 }
 
 .hero-image img {
@@ -200,6 +204,19 @@ nav a:hover {
   height: 100%;
   object-fit: cover;
   object-position: top center;
+  -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 72%, transparent 100%);
+}
+
+/* Fallback soft edge blend */
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(251, 246, 244, 0) 58%, var(--bg) 100%),
+    linear-gradient(to bottom, rgba(251, 246, 244, 0) 78%, var(--bg) 100%);
 }
 
 .img-placeholder {
@@ -215,11 +232,12 @@ nav a:hover {
 }
 
 .hero-text {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(32px, 5vw, 72px);
-  background: var(--bg);
+  padding: clamp(36px, 5vw, 76px) clamp(24px, 5vw, 72px) clamp(36px, 5vw, 76px) clamp(12px, 3vw, 36px);
 }
 
 .eyebrow {
@@ -257,6 +275,44 @@ nav a:hover {
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
+}
+
+/* Falling Rose Petals Overlay */
+.petal-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rose-petal {
+  position: absolute;
+  top: -12%;
+  left: var(--x, 50%);
+  width: var(--size, 18px);
+  opacity: var(--opacity, 0.55);
+  filter: drop-shadow(0 4px 8px rgba(111, 59, 71, 0.12));
+  transform: translate3d(0, -10%, 0) rotate(0deg);
+  animation: petal-fall var(--duration, 12s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg) scale(0.92);
+  }
+  25% {
+    transform: translate3d(calc(var(--drift, 28px) * 0.7), 22vh, 0) rotate(75deg) scale(1);
+  }
+  50% {
+    transform: translate3d(calc(var(--drift, 28px) * -0.5), 50vh, 0) rotate(165deg) scale(0.96);
+  }
+  75% {
+    transform: translate3d(var(--drift, 28px), 78vh, 0) rotate(255deg) scale(1.02);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 28px) * -0.2), 108vh, 0) rotate(340deg) scale(0.95);
+  }
 }
 
 /* Preface */
@@ -431,7 +487,7 @@ nav a:hover {
   color: var(--muted);
 }
 
-/* Footer - full width */
+/* Footer */
 .site-footer {
   width: 100%;
   padding: 44px 0;
@@ -494,12 +550,21 @@ nav a:hover {
 
   .hero-image {
     aspect-ratio: 4 / 5;
-    min-height: 360px;
+    min-height: 380px;
+  }
+
+  .hero-image img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  }
+
+  .hero-image::after {
+    background: linear-gradient(to bottom, rgba(251, 246, 244, 0) 62%, var(--bg) 100%);
   }
 
   .hero-text {
     text-align: center;
-    padding: 36px 20px 48px;
+    padding: 24px 20px 52px;
   }
 
   .hero-actions {
@@ -542,5 +607,11 @@ nav a:hover {
   nav {
     gap: 14px;
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-layer {
+    display: none;
   }
 }
