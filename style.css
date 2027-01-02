@@ -208,7 +208,6 @@ nav a:hover {
   mask-image: linear-gradient(to right, #000 72%, transparent 100%);
 }
 
-/* Fallback soft edge blend */
 .hero-image::after {
   content: "";
   position: absolute;
@@ -445,28 +444,49 @@ nav a:hover {
   color: #fff;
 }
 
-/* Gallery */
+/* Gallery - Smooth Moving Strip */
 .gallery-section {
   background: var(--surface);
 }
 
 .gallery-grid {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 0 18px;
+}
+
+.gallery-track {
   display: flex;
   gap: 20px;
-  overflow-x: auto;
-  padding: 6px 2px 18px;
-  scroll-snap-type: x mandatory;
+  width: max-content;
+  animation: gallery-marquee var(--gallery-duration, 38s) linear infinite;
+  will-change: transform;
+}
+
+.gallery-grid:hover .gallery-track,
+.gallery-grid:focus-within .gallery-track {
+  animation-play-state: paused;
+}
+
+@keyframes gallery-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 .gallery-item {
   flex: 0 0 340px;
-  scroll-snap-align: start;
+  margin: 0;
   background: var(--bg);
   border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--shadow-soft);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .gallery-item:hover {
@@ -587,7 +607,8 @@ nav a:hover {
   }
 
   .gallery-item {
-    flex: 0 0 86vw;
+    flex: 0 0 78vw;
+    max-width: 320px;
   }
 
   #searchInput {
@@ -613,5 +634,14 @@ nav a:hover {
 @media (prefers-reduced-motion: reduce) {
   .petal-layer {
     display: none;
+  }
+
+  .gallery-grid {
+    overflow-x: auto;
+  }
+
+  .gallery-track {
+    width: auto;
+    animation: none;
   }
 }
